@@ -33,12 +33,12 @@ jobs:
 
       - name: Ensure valid Gradle Wrapper
         run: |
-          if [ ! -s gradle/wrapper/gradle-wrapper.jar ] || ! unzip -tq gradle/wrapper/gradle-wrapper.jar >/dev/null 2>&1; then
-            echo "Regenerating gradle-wrapper.jar..."
-            curl -fsSL https://services.gradle.org/distributions/gradle-8.2-bin.zip -o /tmp/gradle-8.2.zip
-            unzip -q /tmp/gradle-8.2.zip -d /tmp/gradle_dist
-            /tmp/gradle_dist/gradle-8.2/bin/gradle wrapper --gradle-version 8.2 --distribution-type bin --no-daemon
-          fi
+          rm -f gradle/wrapper/gradle-wrapper.jar
+          echo "Regenerating gradle-wrapper.jar..."
+          curl -fsSL https://services.gradle.org/distributions/gradle-8.2-bin.zip -o /tmp/gradle-8.2.zip
+          unzip -q /tmp/gradle-8.2.zip -d /tmp/gradle_dist
+          /tmp/gradle_dist/gradle-8.2/bin/gradle wrapper --gradle-version 8.2 --distribution-type bin --no-daemon
+          ls -lh gradle/wrapper/gradle-wrapper.jar
           chmod +x ./gradlew
 
       - name: Build Debug APK
